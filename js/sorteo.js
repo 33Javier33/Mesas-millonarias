@@ -85,7 +85,10 @@ const TEMAS = {
         reelGanador: { left: 55.05, top: 78.36, width: 38.12, height: 14.52 },
     },
     navidad: {
-        imagen: 'img/fondo-navidad.jpg',
+        // Versión en la URL: el navegador cachea imágenes por URL exacta, así
+        // que hay que subir este número cada vez que se reemplace el archivo
+        // para que no quede sirviendo la versión vieja desde caché.
+        imagen: 'img/fondo-navidad.jpg?v=202612040306',
         aspecto: 1400 / 794,
         monto: { left: 35.3, top: 37.8, width: 28.2, height: 13.2 },
         subtitulo: { left: 35.3, top: 52.3, width: 27.7, height: 8.2 },
