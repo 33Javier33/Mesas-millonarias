@@ -431,7 +431,7 @@ const TEXTOS_AYUDA = {
     },
     confeti: {
         titulo: '🎊 Confeti',
-        texto: '<p>Cuando está activado, cae confeti en la pantalla en el momento en que se revela el ganador, como celebración. Desactívalo si prefieres una pantalla más sobria.</p>',
+        texto: '<p>Cuando está activado, cae confeti en la pantalla en el momento en que se revela el ganador, como celebración. Desactívalo si prefieres una pantalla más sobria.</p><p>Con el Tema Navidad, en vez de confeti de colores caen copos de nieve.</p>',
     },
     mensaje: {
         titulo: '💬 Mensaje',
@@ -449,7 +449,7 @@ const TEXTOS_AYUDA = {
     },
     temas: {
         titulo: 'Tema de la Pantalla de Sorteo',
-        texto: '<p>Elige el fondo visual que se muestra en la pantalla grande: Original, Tema 2 o Tema 3. Haz clic en la imagen que prefieras y luego aprieta "Guardar y Sincronizar".</p>',
+        texto: '<p>Elige el fondo visual que se muestra en la pantalla grande: Original, Tema 2, Tema 3 o Navidad. Haz clic en la imagen que prefieras y luego aprieta "Guardar y Sincronizar".</p>',
     },
     'mesas-en-juego': {
         titulo: 'Mesas en juego',

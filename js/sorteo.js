@@ -84,6 +84,14 @@ const TEMAS = {
         reelMesa: { left: 14.52, top: 78.36, width: 37.81, height: 14.52 },
         reelGanador: { left: 55.05, top: 78.36, width: 38.12, height: 14.52 },
     },
+    navidad: {
+        imagen: 'img/fondo-navidad.jpg',
+        aspecto: 1400 / 794,
+        monto: { left: 35.3, top: 37.8, width: 28.2, height: 13.2 },
+        subtitulo: { left: 35.3, top: 52.3, width: 27.7, height: 8.2 },
+        reelMesa: { left: 17, top: 74.5, width: 31, height: 9.5 },
+        reelGanador: { left: 54, top: 74.5, width: 31, height: 9.5 },
+    },
 };
 let temaActual = '';
 const ubicar = (el, pos) => { el.style.left = pos.left + '%'; el.style.top = pos.top + '%'; el.style.width = pos.width + '%'; el.style.height = pos.height + '%'; };
@@ -92,7 +100,7 @@ const aplicarTema = (temaKey) => {
     const tema = TEMAS[clave];
     if (clave !== temaActual) {
         fondoImagenEl.src = tema.imagen;
-        escenarioSorteo.classList.remove('tema-original', 'tema-tema2', 'tema-tema3');
+        escenarioSorteo.classList.remove('tema-original', 'tema-tema2', 'tema-tema3', 'tema-navidad');
         escenarioSorteo.classList.add('tema-' + clave);
         temaActual = clave;
     }
@@ -130,7 +138,32 @@ const cargarDatosLocalStorage = () => {
     }
 };
 
-const crearConfettiParticula = () => { const confetti = document.createElement('div'); confetti.classList.add('confetti'); const colors = ['#f39c12', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6']; confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; confetti.style.setProperty('--x', `${(Math.random() - 0.5) * 150}vw`); confetti.style.setProperty('--x-end', `${(Math.random() - 0.5) * 200}vw`); confetti.style.setProperty('--deg', `${Math.random() * 360}deg`); confetti.style.setProperty('--deg-end', `${Math.random() * 360 * 2 + 360}deg`); const duration = Math.random() * 3 + 4; confetti.style.animationDuration = `${duration}s`; confetti.style.animationDelay = `-${Math.random() * duration}s`; confettiContainer.appendChild(confetti); confetti.addEventListener('animationend', () => confetti.remove()); };
+// En el tema Navidad el confeti de celebración cae como copos de nieve
+// (círculos blancos suaves) en vez de las piezas de colores de siempre.
+const crearConfettiParticula = () => {
+    const esNavidad = temaActual === 'navidad';
+    const particula = document.createElement('div');
+    if (esNavidad) {
+        particula.classList.add('copo-nieve');
+        const tamano = 6 + Math.random() * 9;
+        particula.style.width = `${tamano}px`;
+        particula.style.height = `${tamano}px`;
+        particula.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+    } else {
+        particula.classList.add('confetti');
+        const colors = ['#f39c12', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6'];
+        particula.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    }
+    particula.style.setProperty('--x', `${(Math.random() - 0.5) * 150}vw`);
+    particula.style.setProperty('--x-end', `${(Math.random() - 0.5) * 200}vw`);
+    particula.style.setProperty('--deg', `${Math.random() * 360}deg`);
+    particula.style.setProperty('--deg-end', `${Math.random() * 360 * 2 + 360}deg`);
+    const duration = esNavidad ? Math.random() * 4 + 6 : Math.random() * 3 + 4;
+    particula.style.animationDuration = `${duration}s`;
+    particula.style.animationDelay = `-${Math.random() * duration}s`;
+    confettiContainer.appendChild(particula);
+    particula.addEventListener('animationend', () => particula.remove());
+};
 const iniciarConfetiContinuo = () => {
     const MAX_CONFETI = 80; // Límite máximo de partículas para no inundar la pantalla
     for (let i = 0; i < 30; i++) crearConfettiParticula();
